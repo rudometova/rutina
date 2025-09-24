@@ -1,0 +1,242 @@
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .container {
+        padding: 5px;
+    }
+    
+    .header {
+        padding: 10px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .weather-widget, .current-time {
+        font-size: 14px;
+    }
+    
+    .week-navigation {
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .week-navigation h2 {
+        font-size: 16px;
+        order: -1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .nav-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .week-grid {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .day {
+        padding: 10px;
+        min-height: 300px;
+    }
+    
+    .day-header {
+        margin-bottom: 10px;
+    }
+    
+    .day-name {
+        font-size: 14px;
+    }
+    
+    .day-date {
+        font-size: 16px;
+    }
+    
+    .day-today .day-date {
+        font-size: 18px;
+    }
+    
+    .event {
+        padding: 6px 8px;
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+    
+    .event-time {
+        font-size: 9px;
+    }
+    
+    .memorable-dates {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .memorable-dates h3 {
+        font-size: 16px;
+    }
+    
+    .dates-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .memorable-date {
+        padding: 8px 12px;
+    }
+    
+    .navigation-links {
+        gap: 10px;
+    }
+    
+    /* Админка на мобильных */
+    .admin-form .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .checkbox-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+    
+    /* Задачи на мобильных */
+    .todos-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .family-member-card {
+        padding: 15px;
+    }
+    
+    .member-name {
+        font-size: 16px;
+    }
+    
+    .todo-item {
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .week-navigation {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .nav-button {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .day {
+        min-height: 250px;
+    }
+    
+    .events-list {
+        gap: 4px;
+    }
+    
+    .event {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+}
+
+/* Портретная ориентация */
+@media (max-width: 768px) and (orientation: portrait) {
+    .week-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .day {
+        min-height: auto;
+        height: auto;
+    }
+}
+
+/* Ландшафтная ориентация */
+@media (max-width: 768px) and (orientation: landscape) {
+    .week-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .day:nth-child(n+5) {
+        grid-column: span 2;
+    }
+}
+
+/* Анимации для мобильных */
+@media (max-width: 768px) {
+    .day {
+        animation: slideInUp 0.5s ease-out;
+    }
+    
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .family-member-card {
+        animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+/* Улучшения для touch-устройств */
+@media (max-width: 768px) {
+    .nav-button {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .event {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    input, select, textarea {
+        font-size: 16px; /* Предотвращает zoom в iOS */
+    }
+}
+
+/* Темная тема для мобильных */
+@media (prefers-color-scheme: dark) and (max-width: 768px) {
+    .day {
+        background: rgba(45, 45, 45, 0.95);
+        color: white;
+    }
+    
+    .day-past {
+        background: rgba(35, 35, 35, 0.95);
+        color: #aaa;
+    }
+    
+    .family-member-card {
+        background: rgba(45, 45, 45, 0.95);
+        color: white;
+    }
+    
+    .todo-item {
+        background: rgba(60, 60, 60, 0.95);
+        color: white;
+    }
+}
